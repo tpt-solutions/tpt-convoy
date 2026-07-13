@@ -1,0 +1,18 @@
+The Edge & Fleet Orchestrator: tpt-convoy
+Tagline: Delivering your ecosystem to the edge, at scale.
+Purpose
+While tpt-appfront provides the cross-platform UI and tpt-keystone-db handles the data, you need a centralized control plane to manage the lifecycle of your applications across 73 repositories. tpt-convoy is your unified deployment, edge orchestration, and Over-The-Air (OTA) update system. It ensures that whether an app is running in an AWS cluster, a user's web browser, a native desktop, or an offline Raspberry Pi in a disaster zone, it is always running the correct, secure version.
+Core Architecture
+Control Plane: A centralized dashboard that tracks fleet health, manages version rollouts, handles canary deployments, and triggers instant rollbacks.
+Edge Agents: Lightweight daemon processes running on edge devices (IoT, Raspberry Pis, local laptops). They check in for delta-updates, report local telemetry, and can form peer-to-peer mesh networks to share updates without needing to download them from the central cloud (saving massive bandwidth).
+Offline-First Sync: If an edge device is offline, convoy queues the deployment. When connectivity is restored via tpt-synapse, it seamlessly applies the pending updates.
+Tech Stack
+Core Control Plane: Rust (using Axum or Actix-web) for high-throughput, low-latency API handling.
+Edge Agent / Daemon: Rust (compiled to tiny, static binaries for ARM/x86).
+Peer-to-Peer Mesh: libp2p (Rust implementation) to allow edge devices to gossip and share binary deltas locally.
+Local Edge State: SQLite / DuckDB (embedded in the edge agent to track local deployment state and cache logs before syncing).
+Fleet Dashboard UI: tpt-appfront (rendering a "God-mode" web and native desktop view for system administrators).
+Ecosystem Integration
+Uses tpt-identity to authenticate edge nodes and enforce Role-Based Access Control (RBAC) for who can trigger deployments.
+Uses tpt-synapse to broadcast deployment events and receive real-time telemetry from the fleet.
+Uses tpt-keystone-db to store fleet metadata, deployment history, and aggregated edge telemetry.
